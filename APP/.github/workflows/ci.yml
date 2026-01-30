@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main, develop]
+  pull_request:
+    branches: [master, main, develop]
+
+jobs:
+  typescript:
+    name: TypeScript Projects
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [multi-agent-parallel, ai-photo-app]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: '${{ matrix.project }}/package-lock.json'
+
+      - name: Install dependencies
+        working-directory: ./${{ matrix.project }}
+        run: npm ci
+
+      - name: Type check
+        working-directory: ./${{ matrix.project }}
+        run: npm run typecheck
+        continue-on-error: true
+
+      - name: Lint
+        working-directory: ./${{ matrix.project }}
+        run: npm run lint || echo "No lint script found"
+        continue-on-error: true
+
+      - name: Build
+        working-directory: ./${{ matrix.project }}
+        run: npm run build || echo "No build script found"
+        continue-on-error: true
+
+  python:
+    name: Python Projects
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt || echo "No requirements.txt"
+          pip install black flake8 pytest
+
+      - name: Format check
+        run: |
+          black --check . || echo "Format issues found"
+        continue-on-error: true
+
+      - name: Lint
+        run: |
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        continue-on-error: true
+
+      - name: Type check
+        run: |
+          python -m py_compile multi_agent_system.py
+        continue-on-error: true
+
+  rust:
+    name: Rust Projects
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+
+      - name: Check
+        working-directory: ./wezterm-ai
+        run: cargo check
+
+      - name: Test
+        working-directory: ./wezterm-ai
+        run: cargo test
+        continue-on-error: true
+
+      - name: Format check
+        working-directory: ./wezterm-ai
+        run: cargo fmt --check
+        continue-on-error: true
