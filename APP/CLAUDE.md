@@ -2,6 +2,26 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Skill Auto-Detection (스킬 자동 실행)
+
+**자연어 입력을 분석하여 적절한 스킬을 자동으로 실행합니다.**
+
+### 빠른 참조
+
+| 요청 유형 | 트리거 키워드 | 실행 스킬 |
+|---------|------------|---------|
+| 새 프로젝트 | "새 프로젝트", "만들어" | `/newproject` |
+| 작업 재개 | "계속", "이어서" | `/continue` |
+| UI 디자인 | "UI", "디자인", "페이지" | `frontend-design` |
+| 코드 리뷰 | "리뷰", "검토" | `code-reviewer` |
+| 테스트 | "테스트", "test" | `generate-tests` |
+| 분석 | "분석", "조사" | `analyze` |
+| 디버깅 | "버그", "에러", "고쳐" | `debugger` |
+| 병렬 작업 | "병렬", "동시에" | `dispatching-parallel-agents` |
+| 완전 구현 | "끝까지", "완료할때까지" | `ralph-loop` |
+
+**전체 규칙은 `C:\Users\clamp\.claude\CLAUDE.md`를 참조하세요.**
+
 ## Language Preference
 
 **ALWAYS respond in Korean (한국어) unless explicitly asked otherwise.**

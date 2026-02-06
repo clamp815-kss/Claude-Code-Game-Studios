@@ -134,7 +134,8 @@
       "Bash(if [ -f \"tsconfig.json\" ])",
       "Bash(then npx tsc --noEmit)",
       "Bash(else echo \"TypeScript 프로젝트 아님\")",
-      "Bash(npx tailwindcss:*)"
+      "Bash(npx tailwindcss:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\n개발 환경 최적화 - 인사이트 기반 퀵윈 적용\n\n3가지 핵심 개선사항 적용:\n\n1. 한국어 기본 설정\n   - CLAUDE.md에 한국어 응답 규칙 추가\n   - 모든 세션에서 자동으로 한국어로 응답\n\n2. TypeScript 자동 검사 훅\n   - .ts/.tsx 파일 수정 후 자동으로 tsc 실행\n   - 타입 에러 조기 발견으로 버그 예방\n\n3. 커스텀 스킬 추가\n   - /newproject: Windows 최적화 프로젝트 생성\n   - /continue: 최근 프로젝트 스마트 재개\n\n4. Windows 환경 규칙\n   - 비대화형 플래그 필수 \\(--yes, -y\\)\n   - npm 우선 사용\n   - 패키지 버전 추측 금지\n   - Tailwind v3 사용 \\(v4 → v3 다운그레이드\\)\n\n5. Tailwind CSS 안정화\n   - Tailwind v4 → v3.4.19 다운그레이드\n   - PostCSS 호환성 문제 해결\n   - tailwind.config.js + postcss.config.js 생성\n\n예상 효과:\n- 타입 에러 70% 감소\n- 의존성 충돌 방지\n- Windows 환경 안정성 향상\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
     ],
     "deny": [
       "Read(./.env*)",
