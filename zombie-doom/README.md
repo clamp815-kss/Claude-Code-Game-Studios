@@ -15,6 +15,16 @@ Doom 스타일의 빠른 1인칭 웨이브 서바이벌 슈터입니다. 밤의 
   ```
   처음 열 때 에셋 임포트에 1~2분이 걸립니다.
 
+### 웹(HTML5) 버전
+
+1. `build_web.bat`을 실행하면 `build/web/index.html`이 만들어집니다 (약 230MB).
+   - Godot 실행 파일이 PATH에 없으면 `GODOT` 환경 변수로 경로를 지정하세요.
+2. `play_web.bat`을 실행하면 로컬 서버(`http://localhost:8060`)가 뜨고 브라우저가 열립니다.
+   - 브라우저는 `index.html`을 파일로 직접 열면 `.wasm`/`.pck`를 불러오지 못하므로 반드시 이 서버로 여세요.
+3. 화면을 클릭하면 마우스가 잠기고 게임이 시작됩니다. 마우스 잠금을 풀려면 ESC를 누르세요.
+
+웹 버전은 WebGL 2(Compatibility 렌더러)로 돌아갑니다. 그래서 볼류메트릭 안개, SSAO, SSIL, SSR은 꺼지고, 대신 일반 안개를 진하게 씁니다.
+
 ## 조작
 
 | 키 | 동작 |
@@ -62,7 +72,7 @@ scripts/   main.gd(맵·환경·웨이브) player.gd(무기 6종) zombie.gd pick
 scenes/    main.tscn (main.gd가 모든 것을 코드로 구성)
 assets/    외부 에셋 (아래 크레딧)
 audio/     tools/gen_audio.py 로 절차 생성한 효과음
-tools/     개발용: measure.gd(모델 크기), shot.gd(자동 스크린샷), sim.gd(헤드리스 웨이브 검증), gen_audio.py
+tools/     개발용: measure.gd(모델 크기), shot.gd(자동 스크린샷), sim.gd(헤드리스 웨이브 검증), fps_probe.gd(FPS 측정), serve_web.py(웹 빌드 로컬 서버), gen_audio.py
 ```
 
 ## 에셋 크레딧 / 라이선스
@@ -74,4 +84,5 @@ tools/     개발용: measure.gd(모델 크기), shot.gd(자동 스크린샷), s
 | HDRI: kloppenheim_02_puresky | [Poly Haven](https://polyhaven.com/hdris) | CC0 |
 | 리볼버, 산탄총, 기관단총, 돌격소총 (Ultimate Gun Pack) | [Quaternius / OpenGameArt](https://opengameart.org/content/low-poly-guns-pack) | CC0 |
 | 애니메이션 좀비 (SPAWN/IDLE/WALK/RUN/ATK/HIT/DEAD) | [ImageParSeconde/Animated-Zombie](https://github.com/ImageParSeconde/Animated-Zombie) | Boost Software License 1.0 (`assets/zombie/LICENSE`) |
+| 한글 폰트 Noto Sans KR (웹 빌드용) | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notosanskr) | SIL OFL 1.1 (`assets/fonts/OFL.txt`) |
 | 효과음 | 직접 절차 생성 (`tools/gen_audio.py`) | — |

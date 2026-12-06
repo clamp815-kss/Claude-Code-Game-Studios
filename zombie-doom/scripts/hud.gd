@@ -37,6 +37,9 @@ func _ready() -> void:
 	_font_ui.font_weight = 600
 	_font_big = SystemFont.new()
 	_font_big.font_names = PackedStringArray(["Impact", "Haettenschweiler", "Arial Black", "sans-serif"])
+	# 웹 빌드에는 시스템 폰트가 없으므로 내장 한글 폰트(Noto Sans KR)를 대체 폰트로 둔다.
+	_font_ui.fallbacks = [_noto(600)]
+	_font_big.fallbacks = [_noto(900)]
 
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -243,6 +246,13 @@ func show_weapon_slots(index: int) -> void:
 		if _player:
 			var n := _player.ammo_of(i)
 			ammo.text = "탄약 %d" % n if n > 0 else "탄약 없음"
+
+
+static func _noto(weight: int) -> Font:
+	var v := FontVariation.new()
+	v.base_font = load("res://assets/fonts/NotoSansKR-Variable.ttf")
+	v.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
+	return v
 
 
 func _label(parent: Node, text: String, font: Font, size: int, color: Color) -> Label:
