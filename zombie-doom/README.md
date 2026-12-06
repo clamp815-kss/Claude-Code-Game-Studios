@@ -72,7 +72,7 @@ scripts/   main.gd(맵·환경·웨이브) player.gd(무기 6종) zombie.gd pick
 scenes/    main.tscn (main.gd가 모든 것을 코드로 구성)
 assets/    외부 에셋 (아래 크레딧)
 audio/     tools/gen_audio.py 로 절차 생성한 효과음
-tools/     개발용: measure.gd(모델 크기), shot.gd(자동 스크린샷), sim.gd(헤드리스 웨이브 검증), fps_probe.gd(FPS 측정), serve_web.py(웹 빌드 로컬 서버), gen_audio.py
+tools/     개발용: measure.gd(모델 크기), shot.gd(자동 스크린샷), sim.gd(헤드리스 웨이브 검증), test_melee_wall.gd(벽 너머 근접 공격 차단 테스트), fps_probe.gd(FPS 측정), serve_web.py(웹 빌드 로컬 서버), gen_audio.py
 ```
 
 ## 에셋 크레딧 / 라이선스
