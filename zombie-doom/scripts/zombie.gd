@@ -8,6 +8,7 @@ const MODEL := preload("res://assets/zombie/scene.gltf")
 const TARGET_HEIGHT := 1.8          # 머리 끝 기준 월드 키(m)
 const ATTACK_RANGE := 1.7
 const ATTACK_HIT_TIME := 0.85       # ATK 애니메이션 중 타격 판정 시점(초)
+const REACH_HEIGHT := 1.2           # 근접 공격 가림 판정 레이 높이(가슴, 발 기준)
 
 enum State { SPAWNING, CHASE, ATTACK, STAGGER, DEAD }
 
@@ -173,7 +174,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0.0
 			velocity.z = 0.0
 		State.CHASE:
-			if dist < ATTACK_RANGE and player.get("health") > 0:
+			if dist < ATTACK_RANGE and player.get("health") > 0 and _can_reach_player():
 				_start_attack()
 			else:
 				_chase(delta, to_player)
@@ -184,9 +185,18 @@ func _physics_process(delta: float) -> void:
 			_attack_timer += delta * _anim.speed_scale
 			if not _attack_dealt and _attack_timer >= ATTACK_HIT_TIME:
 				_attack_dealt = true
-				if dist < ATTACK_RANGE + 0.5 and player.has_method("take_damage"):
+				if dist < ATTACK_RANGE + 0.5 and player.has_method("take_damage") and _can_reach_player():
 					player.take_damage(damage, global_position)
 	move_and_slide()
+
+
+## 가슴 높이에서 플레이어까지 월드(레이어 1) 지오메트리가 가로막지 않는지 확인한다.
+## 거리만 보면 얇은 엄폐벽 너머에서도 공격이 들어가므로 시작·타격 시점 모두 검사한다.
+func _can_reach_player() -> bool:
+	var from := global_position + Vector3.UP * REACH_HEIGHT
+	var to := player.global_position + Vector3.UP * REACH_HEIGHT
+	var q := PhysicsRayQueryParameters3D.create(from, to, 1, [get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 
 func _start_attack() -> void:

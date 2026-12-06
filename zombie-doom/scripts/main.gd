@@ -87,20 +87,22 @@ func _build_environment() -> void:
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = 1.1
-	env.ssao_enabled = true
+	# 웹(Compatibility 렌더러)은 SSAO/SSIL/SSR/볼류메트릭 안개를 지원하지 않는다.
+	var full := RenderingServer.get_current_rendering_method() == "forward_plus"
+	env.ssao_enabled = full
 	env.ssao_radius = 1.4
 	env.ssao_intensity = 2.2
-	env.ssil_enabled = true
-	env.ssr_enabled = true
+	env.ssil_enabled = full
+	env.ssr_enabled = full
 	env.glow_enabled = true
 	env.glow_intensity = 0.7
 	env.glow_bloom = 0.06
 	env.glow_hdr_threshold = 0.9
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.13, 0.15, 0.2)
-	env.fog_density = 0.018
+	env.fog_density = 0.018 if full else 0.032   # 볼류메트릭 안개가 없으면 일반 안개를 진하게
 	env.fog_sky_affect = 0.6
-	env.volumetric_fog_enabled = true
+	env.volumetric_fog_enabled = full
 	env.volumetric_fog_density = 0.03
 	env.volumetric_fog_albedo = Color(0.7, 0.72, 0.78)
 	env.volumetric_fog_length = 80.0
